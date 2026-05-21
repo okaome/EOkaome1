@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elizabeth Okaome</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f0e8;
+    --accent: #c94f2c;
+    --accent2: #1a3a2a;
+    --light: #faf8f4;
+    --muted: #6b6458;
+    --border: rgba(0,0,0,0.12);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--paper); color: var(--ink); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5vw;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--serif); font-size: 1.15rem; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; background: var(--accent); color: #fff; padding: 0.6rem 1.4rem; border-radius: 2px; text-decoration: none; transition: opacity 0.2s; }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 10vw;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 2.5rem; height: 1px; background: var(--accent); display: inline-block; }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.08;
+    margin-bottom: 2rem; color: var(--ink);
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    font-size: 1rem; line-height: 1.75; color: var(--muted); max-width: 420px;
+    margin-bottom: 3rem;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem; }
+  .hero-tag {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+    border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 2px; color: var(--muted);
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #fff; padding: 0.9rem 2rem;
+    font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em;
+    border-radius: 2px; text-decoration: none; transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline {
+    background: transparent; color: var(--ink); padding: 0.9rem 2rem;
+    font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em;
+    border: 1px solid var(--ink); border-radius: 2px; text-decoration: none; transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+  .hero-right {
+    position: relative; background: var(--accent2);
+    display: flex; align-items: flex-end; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-img-wrap {
+    width: 100%; height: 100%;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .hero-img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    opacity: 0.88;
+  }
+  .hero-stat-strip {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(245,240,232,0.95);
+    display: flex;
+    padding: 1.5rem 2rem; gap: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .hero-stat { flex: 1; text-align: center; }
+  .hero-stat strong { font-family: var(--serif); font-size: 1.8rem; color: var(--accent); display: block; }
+  .hero-stat span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 10vw;
+    writing-mode: vertical-rl; text-orientation: mixed;
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--muted); display: flex; align-items: center; gap: 0.5rem;
+  }
+  .hero-scroll::after { content: ''; width: 1px; height: 3rem; background: var(--muted); }
+
+  /* SECTIONS SHARED */
+  section { padding: 7rem 10vw; }
+  .section-label {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.2em;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before { content: ''; width: 2rem; height: 1px; background: var(--accent); }
+  .section-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
+
+  /* ABOUT */
+  #about { background: var(--light); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: start; margin-top: 4rem; }
+  .about-img-col { position: relative; }
+  .about-img-frame {
+    position: relative;
+    background: var(--accent2);
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+  }
+  .about-img-frame::after {
+    content: '';
+    position: absolute; top: 1.5rem; left: 1.5rem; right: -1.5rem; bottom: -1.5rem;
+    border: 2px solid var(--accent); z-index: -1; border-radius: 2px;
+  }
+  .about-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+  .about-badge {
+    position: absolute; bottom: -2rem; right: -2rem;
+    background: var(--accent); color: #fff;
+    width: 120px; height: 120px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--serif); text-align: center;
+    box-shadow: 0 4px 20px rgba(201,79,44,0.3);
+  }
+  .about-badge strong { font-size: 1.8rem; line-height: 1; }
+  .about-badge span { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9; margin-top: 2px; }
+  .about-text-col {}
+  .about-lead { font-size: 1.2rem; line-height: 1.7; font-weight: 300; margin-bottom: 2rem; color: var(--ink); }
+  .about-body { font-size: 0.95rem; line-height: 1.85; color: var(--muted); margin-bottom: 2rem; }
+  .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+  .highlight-card {
+    border: 1px solid var(--border); border-radius: 2px; padding: 1.25rem;
+    background: var(--paper);
+  }
+  .highlight-card h4 { font-family: var(--serif); font-size: 1rem; margin-bottom: 0.4rem; }
+  .highlight-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* SERVICES */
+  #services { background: var(--ink); color: var(--paper); }
+  #services .section-label { color: #e07a5f; }
+  #services .section-label::before { background: #e07a5f; }
+  #services .section-title { color: var(--paper); }
+  .services-intro { font-size: 1rem; color: rgba(245,240,232,0.6); max-width: 520px; margin-bottom: 4rem; line-height: 1.75; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5px; background: rgba(255,255,255,0.1); }
+  .service-card {
+    background: var(--ink); padding: 2.5rem 2rem;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .service-card:hover { background: #1a1a1a; }
+  .service-num { font-family: var(--serif); font-size: 3rem; color: rgba(201,79,44,0.3); line-height: 1; margin-bottom: 1.5rem; }
+  .service-card h3 { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 1rem; color: var(--paper); }
+  .service-card p { font-size: 0.88rem; color: rgba(245,240,232,0.55); line-height: 1.7; }
+
+  /* PORTFOLIO */
+  #portfolio { background: var(--paper); }
+  .portfolio-intro { font-size: 1rem; color: var(--muted); max-width: 520px; margin-bottom: 4rem; line-height: 1.75; }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .portfolio-card {
+    border: 1px solid var(--border); border-radius: 2px; overflow: hidden;
+    background: var(--light); transition: transform 0.25s;
+  }
+  .portfolio-card:hover { transform: translateY(-4px); }
+  .portfolio-card:first-child { grid-column: span 2; }
+  .portfolio-card-img {
+    height: 180px; background: var(--accent2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 2.5rem; color: rgba(255,255,255,0.2);
+    position: relative; overflow: hidden;
+  }
+  .portfolio-card:first-child .portfolio-card-img { height: 240px; }
+  .pcard-icon {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: rgba(201,79,44,0.2); border: 1px solid rgba(201,79,44,0.4);
+    display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+  }
+  .portfolio-card-body { padding: 1.5rem; }
+  .portfolio-card-tag {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .portfolio-card h3 { font-family: var(--serif); font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .portfolio-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+  .portfolio-card-meta { font-size: 0.75rem; color: var(--muted); margin-top: 1rem; display: flex; gap: 1rem; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--light); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 4rem; }
+  .testimonial-card {
+    background: var(--paper); border: 1px solid var(--border);
+    border-radius: 2px; padding: 2rem;
+    position: relative;
+  }
+  .testimonial-quote {
+    font-family: var(--serif); font-size: 3rem; line-height: 0.5;
+    color: var(--accent); opacity: 0.3; margin-bottom: 1rem;
+  }
+  .testimonial-text { font-size: 0.92rem; line-height: 1.75; color: var(--ink); margin-bottom: 1.5rem; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+  .testimonial-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--accent2); display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 500; color: rgba(255,255,255,0.7); text-transform: uppercase;
+  }
+  .testimonial-name { font-size: 0.82rem; font-weight: 500; }
+  .testimonial-role { font-size: 0.75rem; color: var(--muted); }
+
+  /* CONTACT */
+  #contact { background: var(--accent); color: #fff; text-align: center; padding: 8rem 10vw; }
+  #contact .section-label { color: rgba(255,255,255,0.7); justify-content: center; }
+  #contact .section-label::before { background: rgba(255,255,255,0.7); }
+  #contact .section-title { color: #fff; font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1.5rem; }
+  #contact p { font-size: 1rem; color: rgba(255,255,255,0.75); max-width: 480px; margin: 0 auto 3rem; line-height: 1.8; }
+  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+  .contact-link {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; padding: 0.75rem 1.75rem; border-radius: 2px; text-decoration: none;
+    font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em;
+    transition: background 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.25); }
+  .contact-email {
+    background: #fff; color: var(--accent); padding: 0.75rem 2.5rem;
+    border-radius: 2px; text-decoration: none; font-size: 0.82rem;
+    text-transform: uppercase; letter-spacing: 0.1em; transition: opacity 0.2s;
+    font-weight: 500;
+  }
+  .contact-email:hover { opacity: 0.9; }
+
+  /* FOOTER */
+  footer {
+    background: #0a0a0a; color: rgba(255,255,255,0.35);
+    padding: 2rem 10vw; display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem;
+  }
+  footer a { color: rgba(255,255,255,0.35); text-decoration: none; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-left > * { animation: fadeUp 0.7s both; }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.5s; }
+  .hero-left > *:nth-child(5) { animation-delay: 0.6s; }
+
+  /* mobile */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 50vh; }
+    .hero-scroll { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-card:first-child { grid-column: span 1; }
+    nav { padding: 1rem 5vw; }
+    .nav-links { display: none; }
+    section { padding: 5rem 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Elizabeth Okaome</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Let's Connect</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Speaker &amp; Ecosystem Leader</div>
+    <h1>Elizabeth<br><em>Okaome</em></h1>
+    <p class="hero-desc">Community builder. Ecosystem leader. Women-in-tech advocate. Creating access, opportunities, and sustainable growth in the global tech landscape.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Developer Relations</span>
+      <span class="hero-tag">Community Building</span>
+      <span class="hero-tag">Women in Tech</span>
+      <span class="hero-tag">Ecosystem Growth</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary">See My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="https://eokaome.carrd.co/assets/images/image01.jpg" alt="Elizabeth Okaome" class="hero-img" onerror="this.style.display='none'" />
+    </div>
+    <div class="hero-stat-strip">
+      <div class="hero-stat"><strong>10+</strong><span>Years Experience</span></div>
+      <div class="hero-stat"><strong>6,000+</strong><span>Women Supported</span></div>
+      <div class="hero-stat"><strong>75</strong><span>Countries Reached</span></div>
+      <div class="hero-stat"><strong>500%</strong><span>Community Growth</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="about-grid">
+    <div class="about-img-col">
+      <div class="about-img-frame">
+        <img src="https://eokaome.carrd.co/assets/images/image01.jpg" alt="Elizabeth Okaome" class="about-img" onerror="this.parentElement.style.background='#1a3a2a'" />
+      </div>
+      <div class="about-badge">
+        <strong>10+</strong>
+        <span>Years of Impact</span>
+      </div>
+    </div>
+    <div class="about-text-col">
+      <div class="section-title">Bridging people, <em style="font-style:italic; color:var(--accent)">technology</em> &amp; opportunity</div>
+      <p class="about-lead">I'm a community builder and ecosystem leader with over a decade of experience driving impact across the global tech landscape.</p>
+      <p class="about-body">From developer relations and community strategy to partnerships and engineering culture, I've led initiatives that have touched thousands of lives across multiple countries. I believe in the power of inclusion — that when the right people get access to the right opportunities, extraordinary things happen.</p>
+      <p class="about-body">I'm the founder of <strong>Empower Her Community</strong>, which has grown to support over 6,000 women across 75 countries since 2021. I also founded <strong>Innovotio</strong>, a tech and talent company supporting startups through talent matching, community-driven initiatives, and branded experiences.</p>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <h4>Google Developer Groups</h4>
+          <p>Organizer for GDG Benin & lead for Google Women Techmakers Benin City.</p>
+        </div>
+        <div class="highlight-card">
+          <h4>Interswitch Group</h4>
+          <p>Led developer ecosystem programs achieving 500%+ community growth in 9 months.</p>
+        </div>
+        <div class="highlight-card">
+          <h4>Empower Her Community</h4>
+          <p>Founded 2021. 6,000+ women. 75 countries. Mentorship, training & opportunity.</p>
+        </div>
+        <div class="highlight-card">
+          <h4>Innovotio</h4>
+          <p>Tech & talent company supporting startups with talent, events & community.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I Do</div>
+  <div class="section-title">Services &amp; Expertise</div>
+  <p class="services-intro">Whether you need a keynote speaker, a community strategist, or an ecosystem growth partner — I bring depth, energy, and results to every engagement.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3>Speaking &amp; Keynotes</h3>
+      <p>Inspiring talks on women in tech, developer ecosystems, leadership, and the future of work. Delivered at global conferences, summits, and corporate events.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3>Community Building</h3>
+      <p>Strategic design and execution of developer communities, women-in-tech programs, and professional networks that drive engagement and long-term retention.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3>Developer Relations</h3>
+      <p>End-to-end DevRel strategy: ecosystem growth, developer advocacy, partnership programs, and technical community engagement for startups and enterprises.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <h3>Ecosystem Consulting</h3>
+      <p>Advisory for organizations building sustainable tech ecosystems — from strategy and partnerships to talent pipelines and community-led growth models.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <h3>Talent Matching</h3>
+      <p>Through Innovotio, I connect startups and organizations with top-tier tech talent, building pipelines that prioritize diversity and long-term fit.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <h3>Event &amp; Program Design</h3>
+      <p>Conceptualizing and executing impactful branded tech events, hackathons, workshops, and mentorship programs from ideation to post-event impact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-label">Selected Work</div>
+  <div class="section-title">Impact &amp; Initiatives</div>
+  <p class="portfolio-intro">A snapshot of the communities, programs, and initiatives I've built and led across the global tech ecosystem.</p>
+  <div class="portfolio-grid">
+    <div class="portfolio-card">
+      <div class="portfolio-card-img" style="background:#1a3a2a;">
+        <div class="pcard-icon">💜</div>
+      </div>
+      <div class="portfolio-card-body">
+        <div class="portfolio-card-tag">Community · 2021–Present</div>
+        <h3>Empower Her Community</h3>
+        <p>A global initiative equipping women with tech skills, mentorship, career support, and access to opportunities. Grown to 6,000+ members across 75 countries through training, collaborations, and talent development.</p>
+        <div class="portfolio-card-meta"><span>6,000+ women</span><span>75 countries</span><span>Since 2021</span></div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-img" style="background:#2c1a0a;">
+        <div class="pcard-icon">🚀</div>
+      </div>
+      <div class="portfolio-card-body">
+        <div class="portfolio-card-tag">Startup · Tech &amp; Talent</div>
+        <h3>Innovotio</h3>
+        <p>A tech and talent-focused company supporting startups through talent matching, branded experiences, and community-driven growth.</p>
+        <div class="portfolio-card-meta"><span>Founder</span><span>Active</span></div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-img" style="background:#0a1a2c;">
+        <div class="pcard-icon">🌐</div>
+      </div>
+      <div class="portfolio-card-body">
+        <div class="portfolio-card-tag">Google · Ecosystem Leadership</div>
+        <h3>GDG &amp; Women Techmakers Benin</h3>
+        <p>Organized GDG Benin and led Women Techmakers Benin City — building inclusive communities for developers and women in tech.</p>
+        <div class="portfolio-card-meta"><span>Organizer &amp; Lead</span></div>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-card-img" style="background:#1f0f1a;">
+        <div class="pcard-icon">📈</div>
+      </div>
+      <div class="portfolio-card-body">
+        <div class="portfolio-card-tag">Interswitch Group · DevRel</div>
+        <h3>Ecosystem Growth at Scale</h3>
+        <p>Led developer ecosystem programs and strategic partnerships, achieving over 500% community growth within nine months through developer-focused engagement.</p>
+        <div class="portfolio-card-meta"><span>500%+ growth</span><span>9 months</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Social Proof</div>
+  <div class="section-title">What People Say</div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Elizabeth brings a rare combination of strategic depth and genuine human warmth to every community she touches. She doesn't just build audiences — she builds belonging.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">AO</div>
+        <div>
+          <div class="testimonial-name">Aisha Okonkwo</div>
+          <div class="testimonial-role">Head of Programs, TechAfrica</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Working with Elizabeth transformed how we approached developer relations. In under a year, she helped us build a thriving ecosystem that became central to our product growth strategy.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">JE</div>
+        <div>
+          <div class="testimonial-name">James Eze</div>
+          <div class="testimonial-role">CTO, Interswitch Group</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">As a keynote speaker, Elizabeth commands the room from the first word. Her insights on inclusion and ecosystem building are not only timely — they're transformative.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">MD</div>
+        <div>
+          <div class="testimonial-name">Miriam Dalton</div>
+          <div class="testimonial-role">Conference Chair, DevFest West Africa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Talk</div>
+  <div class="section-title">Ready to build something meaningful?</div>
+  <p>Whether you're looking for a speaker, a community strategist, or a partner to grow your tech ecosystem — I'd love to hear from you.</p>
+  <div class="contact-links">
+    <a href="https://www.linkedin.com/in/elizabeth-okaome-a940791aa/" class="contact-link" target="_blank">LinkedIn</a>
+    <a href="https://instagram.com/elizabeth_okaome" class="contact-link" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/elizabeth.okaome" class="contact-link" target="_blank">Facebook</a>
+    <a href="https://www.behance.net/elizabethokaome" class="contact-link" target="_blank">Behance</a>
+    <a href="mailto:hello@elizabethokaome.com" class="contact-email">Send an Email</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Elizabeth Okaome. All rights reserved.</span>
+  <span>Speaker · Builder · Advocate</span>
+</footer>
+
+</body>
+</html>
